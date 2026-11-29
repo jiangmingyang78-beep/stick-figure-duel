@@ -1,13 +1,26 @@
 # Stick Figure Duel
 
-A simple 2-player game where you control stick figures to fight each other.
+A two-player fighting game for one keyboard, written in plain JavaScript on an HTML canvas. No dependencies and no build step. The fighters are still simple blocks, so art contributions are welcome.
 
-## Controls
-- **Player 1**: WASD (move), F (sword), G (gun)
-- **Player 2**: Arrow keys (move), K (sword), L (gun)
+![Two fighters and a bullet in flight](docs/screenshot.png)
 
-## How to Play
-1. Open `index.html` in a web browser.
-2. Use the controls to move, attack, and defend.
-3. The first player to win 2 rounds wins the match.
-4. Click the restart button to play again.
+## Play
+
+Open `index.html` in a web browser.
+
+| | Player 1 | Player 2 |
+|---|---|---|
+| Move | W A S D | Arrow keys |
+| Sword | F | K |
+| Gun | G | L |
+
+`R` reloads. Each player has 100 health and 6 bullets. A bullet does 10 damage and a sword hit does 20. The first to win 2 rounds wins the match. Click the game area to play again.
+
+## Help wanted
+
+- Smooth movement when both players hold keys at once
+- Separate reload keys (`R` currently reloads both players)
+- Show the help panel, and merge `style.css` into `styles.css`
+- Draw real stick figures and add sound
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
