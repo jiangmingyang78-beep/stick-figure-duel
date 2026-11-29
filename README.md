@@ -13,13 +13,13 @@ Open `index.html` in a web browser.
 | Move | W A S D | Arrow keys |
 | Sword | F | K |
 | Gun | G | L |
+| Reload | R | I |
 
-`R` reloads. Each player has 100 health and 6 bullets. A bullet does 10 damage and a sword hit does 20. The first to win 2 rounds wins the match. Click the game area to play again.
+Each player has 100 health and 6 bullets. A bullet does 10 damage and a sword hit does 20. The first to win 2 rounds wins the match. Click the game area to play again.
 
 ## Help wanted
 
 - Smooth movement when both players hold keys at once
-- Separate reload keys (`R` currently reloads both players)
 - Show the help panel, and merge `style.css` into `styles.css`
 - Draw real stick figures and add sound
 

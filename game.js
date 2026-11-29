@@ -180,7 +180,7 @@ function handleReload(event) {
     if (event.code === 'KeyR' && player1.bullets < 6) {
         player1.bullets = 6;
     }
-    if (event.code === 'KeyR' && player2.bullets < 6) {
+    if (event.code === 'KeyI' && player2.bullets < 6) {
         player2.bullets = 6;
     }
 }
