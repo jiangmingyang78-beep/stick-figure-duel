@@ -10,6 +10,10 @@ const player2 = {
     x: 700, y: 300, width: 20, height: 50, speed: 5, health: 100, swordCooldown: 0, gunCooldown: 0, bullets: 6, facing: -1, roundsWon: 0
 };
 const projectiles = [];
+const movementKeys = new Set([
+    'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'
+]);
+const heldMovementKeys = new Set();
 const roundsToWin = 2;
 let announcementFrames = 0;
 let gameActive = true;
@@ -135,7 +139,16 @@ function render() {
     drawAnnouncements();
 }
 
+function movePlayer(player, left, right, up, down) {
+    const dx = Number(heldMovementKeys.has(right)) - Number(heldMovementKeys.has(left));
+    const dy = Number(heldMovementKeys.has(down)) - Number(heldMovementKeys.has(up));
+    if (dx) player.x = Math.max(0, Math.min(canvas.width - player.width, player.x + dx * player.speed));
+    if (dy) player.y = Math.max(0, Math.min(canvas.height - player.height, player.y + dy * player.speed));
+}
+
 function gameLoop() {
+    movePlayer(player1, 'KeyA', 'KeyD', 'KeyW', 'KeyS');
+    movePlayer(player2, 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown');
     updateCooldowns();
     if (announcementFrames > 0) announcementFrames--;
     updateProjectiles();
@@ -148,14 +161,11 @@ function gameLoop() {
 }
 
 function handleKeyDown(event) {
-    if (event.code === 'KeyW' && player1.y > 0) player1.y -= player1.speed;
-    if (event.code === 'KeyA' && player1.x > 0) player1.x -= player1.speed;
-    if (event.code === 'KeyS' && player1.y < canvas.height - player1.height) player1.y += player1.speed;
-    if (event.code === 'KeyD' && player1.x < canvas.width - player1.width) player1.x += player1.speed;
-    if (event.code === 'ArrowUp' && player2.y > 0) player2.y -= player2.speed;
-    if (event.code === 'ArrowLeft' && player2.x > 0) player2.x -= player2.speed;
-    if (event.code === 'ArrowDown' && player2.y < canvas.height - player2.height) player2.y += player2.speed;
-    if (event.code === 'ArrowRight' && player2.x < canvas.width - player2.width) player2.x += player2.speed;
+    if (movementKeys.has(event.code)) {
+        event.preventDefault();
+        if (gameActive) heldMovementKeys.add(event.code);
+        return;
+    }
     if (event.code === 'KeyF' && player1.swordCooldown === 0) {
         player1.swordCooldown = 20;
         swingSword(player1, player2);
@@ -198,6 +208,7 @@ function handleRestart() {
         roundWinner = null;
         matchWinner = null;
         projectiles.length = 0;
+        heldMovementKeys.clear();
         gameActive = true;
         gameLoop();
     }
@@ -205,6 +216,8 @@ function handleRestart() {
 
 canvas.addEventListener('click', handleRestart);
 window.addEventListener('keydown', handleKeyDown);
+window.addEventListener('keyup', event => heldMovementKeys.delete(event.code));
+window.addEventListener('blur', () => heldMovementKeys.clear());
 window.addEventListener('keydown', handleReload);
 closeHelpButton.addEventListener('click', () => helpOverlay.style.display = 'none');
 
