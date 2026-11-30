@@ -6,7 +6,7 @@ A two-player fighting game for one keyboard, written in plain JavaScript on an H
 
 ## Play
 
-Open `index.html` in a web browser.
+Open `index.html` in a web browser. The controls panel appears when the game loads; select Close to dismiss it.
 
 | | Player 1 | Player 2 |
 |---|---|---|
@@ -20,7 +20,6 @@ Open `index.html` in a web browser.
 
 - Smooth movement when both players hold keys at once
 - Separate reload keys (`R` currently reloads both players)
-- Show the help panel, and merge `style.css` into `styles.css`
 - Draw real stick figures and add sound
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).

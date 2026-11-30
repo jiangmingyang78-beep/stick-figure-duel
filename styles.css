@@ -19,7 +19,6 @@ canvas {
     background-color: white;
     padding: 20px;
     border: 2px solid black;
-    display: none;
 }
 
 #helpOverlay h2 {
