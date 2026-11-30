@@ -16,9 +16,49 @@ let gameActive = true;
 let roundWinner = null;
 let matchWinner = null;
 
+const swordCooldownFrames = 20;
+
 function drawPlayer(player) {
-    ctx.fillStyle = 'black';
-    ctx.fillRect(player.x, player.y, player.width, player.height);
+    ctx.save();
+    ctx.translate(player.x + player.width / 2, player.y);
+    ctx.scale(player.facing, 1);
+    ctx.strokeStyle = player === player1 ? '#234aa0' : '#a73142';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.beginPath();
+    ctx.arc(0, 7, 5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 12);
+    ctx.lineTo(0, 31);
+    ctx.lineTo(-8, 48);
+    ctx.moveTo(0, 31);
+    ctx.lineTo(8, 48);
+    ctx.moveTo(0, 19);
+    ctx.lineTo(-8, 27);
+    ctx.stroke();
+
+    const restAngle = -0.65;
+    const swingProgress = 1 - player.swordCooldown / swordCooldownFrames;
+    const swordAngle = player.swordCooldown === 0 ? restAngle :
+        restAngle - Math.sin(swingProgress * 2 * Math.PI) * 1.2;
+    ctx.translate(0, 19);
+    ctx.rotate(swordAngle);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(10, 0);
+    ctx.stroke();
+    ctx.strokeStyle = '#272b33';
+    ctx.beginPath();
+    ctx.moveTo(10, 0);
+    ctx.lineTo(28, 0);
+    ctx.moveTo(14, -3);
+    ctx.lineTo(14, 3);
+    ctx.stroke();
+    ctx.restore();
+
     ctx.fillStyle = 'red';
     ctx.fillRect(player.x, player.y - 10, player.width, 10);
     ctx.fillStyle = 'blue';
@@ -157,7 +197,7 @@ function handleKeyDown(event) {
     if (event.code === 'ArrowDown' && player2.y < canvas.height - player2.height) player2.y += player2.speed;
     if (event.code === 'ArrowRight' && player2.x < canvas.width - player2.width) player2.x += player2.speed;
     if (event.code === 'KeyF' && player1.swordCooldown === 0) {
-        player1.swordCooldown = 20;
+        player1.swordCooldown = swordCooldownFrames;
         swingSword(player1, player2);
     }
     if (event.code === 'KeyG' && player1.gunCooldown === 0 && player1.bullets > 0) {
@@ -166,7 +206,7 @@ function handleKeyDown(event) {
         player1.bullets--;
     }
     if (event.code === 'KeyK' && player2.swordCooldown === 0) {
-        player2.swordCooldown = 20;
+        player2.swordCooldown = swordCooldownFrames;
         swingSword(player2, player1);
     }
     if (event.code === 'KeyL' && player2.gunCooldown === 0 && player2.bullets > 0) {
